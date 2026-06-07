@@ -15,7 +15,7 @@ import java.sql.SQLException;
 
 public class UsuarioDAO {
 
-    // Extraemos la lógica de base de datos del LoginController
+    // Extraemos la logica de base de datos del LoginController
     public boolean validarLogin(String usuario, String password) throws SQLException {
         String sql = "SELECT * FROM usuarios WHERE usuario = ? AND password = ?";
         try (Connection con = ConexionDB.conectar(); 

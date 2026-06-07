@@ -60,7 +60,7 @@
                         prefHeight="50.0"
                         prefWidth="220.0"
                         style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"
-                        text="Clientes / Membresías">
+                        text="Clientes / Membresias">
                     <font>
                         <Font name="SansSerif Bold" size="16.0"/>
                     </font>
@@ -85,7 +85,7 @@
                         onAction="#cerrarSesion"
                         prefHeight="35.0"
                         prefWidth="150.0"
-                        text="Cerrar Sesión"
+                        text="Cerrar Sesion"
                         styleClass="btn-rojo">
                     <font>
                         <Font name="System Bold" size="13.0"/>
@@ -111,7 +111,7 @@
                             </font>
                         </Label>
 
-                        <Label text="Selecciona un módulo en el menú lateral para comenzar."
+                        <Label text="Selecciona un modulo en el menu lateral para comenzar."
                                textFill="#616161">
                             <font>
                                 <Font name="SansSerif Regular" size="18.0"/>

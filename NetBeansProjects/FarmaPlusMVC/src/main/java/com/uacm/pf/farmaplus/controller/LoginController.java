@@ -107,10 +107,10 @@ private void iniciarSesion(ActionEvent event) {
         }
 
         try {
-            // USAMOS EL DAO AQUÍ
+            // USAMOS EL DAO AQUI
             usuarioDAO.registrarUsuario(txtNuevoNombre.getText(), txtNuevoUsuario.getText(), txtNuevaPassword.getText());
             
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Éxito", "Usuario registrado. Ahora puedes iniciar sesión.");
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Usuario registrado. Ahora puedes iniciar sesion.");
             txtNuevoNombre.clear();
             txtNuevoUsuario.clear();
             txtNuevaPassword.clear();

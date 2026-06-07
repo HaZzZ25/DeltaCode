@@ -20,7 +20,7 @@ public class VentasDAO {
         Connection con = null;
         try {
             con = ConexionDB.conectar();
-            con.setAutoCommit(false); // Iniciamos transacción
+            con.setAutoCommit(false); // Iniciamos transaccion
 
             // 1. Validar Stock real
             String sqlCheck = "SELECT stock, nombre FROM productos WHERE sku = ?";
@@ -67,7 +67,7 @@ public class VentasDAO {
                 }
             }
 
-            con.commit(); // Todo salió bien, guardamos cambios permanentemente
+            con.commit(); // Todo salio bien, guardamos cambios permanentemente
         } catch (SQLException e) {
             if (con != null) con.rollback(); // Si hay error, deshacemos la BD
             throw e;
