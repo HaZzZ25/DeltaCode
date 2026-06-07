@@ -77,27 +77,27 @@ public class LoginController {
         new ParallelTransition(slideLogin, fadeLogin, slideRegistro, fadeRegistro).play();
     }
 
-    @FXML
-    private void iniciarSesion(ActionEvent event) {
-        String usuario = txtUsuario.getText();
-        String password = txtPassword.getText();
+@FXML
+private void iniciarSesion(ActionEvent event) {
+    String usuario = txtUsuario.getText();
+    String password = txtPassword.getText();
 
-        if (usuario.isEmpty() || password.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Atención", "Ingresa usuario y contraseña.");
-            return;
-        }
-
-        try {
-            // USAMOS EL DAO AQUÍ
-            if (usuarioDAO.validarLogin(usuario, password)) {
-                App.setRoot("Dashboard");
-            } else {
-                mostrarAlerta(Alert.AlertType.ERROR, "Error", "Usuario o contraseña incorrectos.");
-            }
-        } catch (SQLException | IOException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de conexión", "Asegúrate de que la base de datos esté activa.");
-        }
+    if (usuario.isEmpty() || password.isEmpty()) {
+        mostrarAlerta(Alert.AlertType.WARNING, "Atención", "Ingresa usuario y contraseña.");
+        return;
     }
+
+    try {
+        if (usuarioDAO.validarLogin(usuario, password)) {
+            App.setRoot("Dashboard");
+        } else {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "Usuario o contraseña incorrectos.");
+        }
+    } catch (SQLException | IOException e) {
+        e.printStackTrace();
+        mostrarAlerta(Alert.AlertType.ERROR, "Error", e.toString());
+    }
+}
 
     @FXML
     private void registrarUsuario(ActionEvent event) {

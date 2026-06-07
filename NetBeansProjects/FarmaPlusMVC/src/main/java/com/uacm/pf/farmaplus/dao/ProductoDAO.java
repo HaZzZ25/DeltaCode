@@ -89,4 +89,28 @@ public class ProductoDAO {
             ps.executeUpdate();
         }
     }
+    
+    // Nuevo metodo para autogenerar el SKU
+    public String obtenerSiguienteSKU() throws SQLException {
+        // Ordenamos de forma descendente para obtener el mas alto
+        String sql = "SELECT sku FROM productos ORDER BY sku DESC LIMIT 1";
+        
+        try (Connection con = ConexionDB.conectar();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            
+            if (rs.next()) {
+                String ultimoSku = rs.getString("sku"); // Ejemplo: "SKU-009"
+                try {
+                    // Extraemos solo el numero, le sumamos 1 y le volvemos a poner el formato
+                    int numero = Integer.parseInt(ultimoSku.replace("SKU-", ""));
+                    return String.format("SKU-%03d", numero + 1);
+                } catch (Exception e) {
+                    return "SKU-001"; // Por si hay un error de lectura
+                }
+            }
+        }
+        return "SKU-001"; // Si la tabla esta completamente vacia, empezamos en 001
+    }
+    
 }
